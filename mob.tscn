@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c1twr2i6iwxt8"]
+
+[ext_resource type="Script" uid="uid://b5a8hw0u7cbk4" path="res://mob.gd" id="1_b3mxk"]
+[ext_resource type="Texture2D" uid="uid://b0u2femtm6uvp" path="res://art/enemyFlyingAlt_1.png" id="2_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://wcmfjlt31306" path="res://art/enemyFlyingAlt_2.png" id="3_gfurk"]
+[ext_resource type="Texture2D" uid="uid://dallj6lc5psxx" path="res://art/enemySwimming_1.png" id="4_ieysi"]
+[ext_resource type="Texture2D" uid="uid://cgu1784y20hjb" path="res://art/enemySwimming_2.png" id="5_cixyi"]
+[ext_resource type="Texture2D" uid="uid://6sh8nr18guec" path="res://art/enemyWalking_1.png" id="6_7ulmv"]
+[ext_resource type="Texture2D" uid="uid://dkqnhmtrvsmgw" path="res://art/enemyWalking_2.png" id="7_1qmh0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pcqmr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1qmh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gfurk")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ieysi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cixyi")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_7ulmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1qmh0")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2hs0m"]
+radius = 64.0
+height = 174.22223
+
+[node name="Mob" type="RigidBody2D" unique_id=2009211609]
+scale = Vector2(0.75, 0.75)
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_b3mxk")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546844186]
+sprite_frames = SubResource("SpriteFrames_pcqmr")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=810507653]
+rotation = 1.5707964
+scale = Vector2(0.75, 0.75)
+shape = SubResource("CapsuleShape2D_2hs0m")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1000888674]
